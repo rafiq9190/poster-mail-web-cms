@@ -15,6 +15,7 @@ export const Hero: Block = {
     {
       name: 'subheadline',
       type: 'textarea',
+      required: true,
     },
     {
       name: 'cta',
@@ -23,12 +24,10 @@ export const Hero: Block = {
         {
           name: 'label',
           type: 'text',
-          required: true,
         },
         {
           name: 'url',
           type: 'text',
-          required: true,
         },
       ],
     },
@@ -40,7 +39,6 @@ export const Hero: Block = {
     {
       name: 'secondheadline',
       type: 'text',
-      required: true,
     },
     {
       name: 'secondsubheadline',

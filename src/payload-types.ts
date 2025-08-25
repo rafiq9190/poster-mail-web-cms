@@ -73,11 +73,13 @@ export interface Config {
     whyUs: WhyUs;
     faqs: Faqs;
     cta: Cta;
+    contentBlock: ContentBlock;
+    'legal-documents': LegalDocuments;
   };
   collections: {
     users: User;
-    media: Media;
     pages: Page;
+    media: Media;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -85,8 +87,8 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -135,13 +137,13 @@ export interface UserAuthOperations {
  */
 export interface Hero {
   headline: string;
-  subheadline?: string | null;
-  cta: {
-    label: string;
-    url: string;
+  subheadline: string;
+  cta?: {
+    label?: string | null;
+    url?: string | null;
   };
   backgroundImage?: (string | null) | Media;
-  secondheadline: string;
+  secondheadline?: string | null;
   secondsubheadline?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -171,23 +173,24 @@ export interface Media {
  * via the `definition` "features".
  */
 export interface Features {
-  heading: string;
+  heading?: string | null;
+  subheading?: string | null;
   featuresList?:
     | {
         icon?: (string | null) | Media;
-        title: string;
+        title?: string | null;
         description?: string | null;
         otherdescription?: string | null;
-        cta: {
-          label: string;
-          url: string;
+        cta?: {
+          label?: string | null;
+          url?: string | null;
         };
         id?: string | null;
       }[]
     | null;
-  SeeMore: {
+  SeeMore?: {
     seeMoreLabel?: string | null;
-    seeMoreLink: string;
+    seeMoreLink?: string | null;
   };
   id?: string | null;
   blockName?: string | null;
@@ -296,6 +299,91 @@ export interface Cta {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contentBlock".
+ */
+export interface ContentBlock {
+  variant:
+    | 'affiliate'
+    | 'agency'
+    | 'startups'
+    | 'feature-1'
+    | 'feature-2'
+    | 'feature-3'
+    | 'feature-4'
+    | 'feature-5'
+    | 'slack'
+    | 'discord';
+  headline: string;
+  secondHeadline?: string | null;
+  secondSubheadline?: string | null;
+  cta: {
+    label: string;
+    url: string;
+  };
+  image?: (string | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contentBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-documents".
+ */
+export interface LegalDocuments {
+  title: string;
+  subtitle: string;
+  content?:
+    | (
+        | {
+            level: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+            text: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headingBlock';
+          }
+        | {
+            text: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'paragraphBlock';
+          }
+        | {
+            items?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Optional nested sublist
+             */
+            subItems?:
+              | {
+                  text: string;
+                  /**
+                   * Optional deeper nested list
+                   */
+                  subItems?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'orderedListBlock';
+          }
+      )[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'legal-documents';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -326,41 +414,54 @@ export interface Page {
   id: string;
   title: string;
   slug: string;
-  pageType: 'home' | 'about' | 'contact' | 'custom';
+  pageType:
+    | 'home'
+    | 'about'
+    | 'contact'
+    | 'partners'
+    | 'features'
+    | 'pricing'
+    | 'blogs'
+    | 'community'
+    | 'terms'
+    | 'privacy'
+    | 'affiliate'
+    | 'careers';
   layout?:
     | (
         | {
             headline: string;
-            subheadline?: string | null;
-            cta: {
-              label: string;
-              url: string;
+            subheadline: string;
+            cta?: {
+              label?: string | null;
+              url?: string | null;
             };
             backgroundImage?: (string | null) | Media;
-            secondheadline: string;
+            secondheadline?: string | null;
             secondsubheadline?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'hero';
           }
         | {
-            heading: string;
+            heading?: string | null;
+            subheading?: string | null;
             featuresList?:
               | {
                   icon?: (string | null) | Media;
-                  title: string;
+                  title?: string | null;
                   description?: string | null;
                   otherdescription?: string | null;
-                  cta: {
-                    label: string;
-                    url: string;
+                  cta?: {
+                    label?: string | null;
+                    url?: string | null;
                   };
                   id?: string | null;
                 }[]
               | null;
-            SeeMore: {
+            SeeMore?: {
               seeMoreLabel?: string | null;
-              seeMoreLink: string;
+              seeMoreLink?: string | null;
             };
             id?: string | null;
             blockName?: string | null;
@@ -447,6 +548,83 @@ export interface Page {
             blockName?: string | null;
             blockType: 'cta';
           }
+        | {
+            variant:
+              | 'affiliate'
+              | 'agency'
+              | 'startups'
+              | 'feature-1'
+              | 'feature-2'
+              | 'feature-3'
+              | 'feature-4'
+              | 'feature-5'
+              | 'slack'
+              | 'discord';
+            headline: string;
+            secondHeadline?: string | null;
+            secondSubheadline?: string | null;
+            cta: {
+              label: string;
+              url: string;
+            };
+            image?: (string | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contentBlock';
+          }
+        | {
+            title: string;
+            subtitle: string;
+            content?:
+              | (
+                  | {
+                      level: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+                      text: string;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'headingBlock';
+                    }
+                  | {
+                      text: string;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'paragraphBlock';
+                    }
+                  | {
+                      items?:
+                        | {
+                            text: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      /**
+                       * Optional nested sublist
+                       */
+                      subItems?:
+                        | {
+                            text: string;
+                            /**
+                             * Optional deeper nested list
+                             */
+                            subItems?:
+                              | {
+                                  text: string;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'orderedListBlock';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'legal-documents';
+          }
       )[]
     | null;
   seoTitle?: string | null;
@@ -469,12 +647,12 @@ export interface PayloadLockedDocument {
         value: string | User;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
-      } | null)
-    | ({
         relationTo: 'pages';
         value: string | Page;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: string | Media;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -542,24 +720,6 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
@@ -590,6 +750,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               heading?: T;
+              subheading?: T;
               featuresList?:
                 | T
                 | {
@@ -706,6 +867,74 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contentBlock?:
+          | T
+          | {
+              variant?: T;
+              headline?: T;
+              secondHeadline?: T;
+              secondSubheadline?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'legal-documents'?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              content?:
+                | T
+                | {
+                    headingBlock?:
+                      | T
+                      | {
+                          level?: T;
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    paragraphBlock?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    orderedListBlock?:
+                      | T
+                      | {
+                          items?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          subItems?:
+                            | T
+                            | {
+                                text?: T;
+                                subItems?:
+                                  | T
+                                  | {
+                                      text?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   seoTitle?: T;
   seoDescription?: T;
@@ -714,6 +943,24 @@ export interface PagesSelect<T extends boolean = true> {
   seoSchema?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -7,6 +7,8 @@ import { Pricing } from '../blocks/Pricing'
 import WhyUs from '@/blocks/WhyUs'
 import Faqs from '@/blocks/Faqs'
 import CTA from '@/blocks/CTA'
+import CommonBlock from '@/blocks/CommonBlock'
+import LegalBlock from '@/blocks/LegalBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -47,7 +49,16 @@ export const Pages: CollectionConfig = {
         { label: 'Home', value: 'home' },
         { label: 'About', value: 'about' },
         { label: 'Contact', value: 'contact' },
-        { label: 'Custom', value: 'custom' },
+        { label: 'Partners', value: 'partners' },
+        { label: 'Features', value: 'features' },
+        { label: 'Pricing', value: 'pricing' },
+        { label: 'Blogs', value: 'blogs' },
+        { label: 'Community', value: 'community' },
+        { label: 'Terms', value: 'terms' },
+        { label: 'Privacy', value: 'privacy' },
+        { label: 'Terms', value: 'terms' },
+        { label: 'Affiliate Programs', value: 'affiliate' },
+        { label: 'Careers', value: 'careers' },
       ],
       defaultValue: 'custom',
     },
@@ -60,7 +71,17 @@ export const Pages: CollectionConfig = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [Hero, Features, HowHelpYou, Pricing, WhyUs, Faqs, CTA],
+              blocks: [
+                Hero,
+                Features,
+                HowHelpYou,
+                Pricing,
+                WhyUs,
+                Faqs,
+                CTA,
+                CommonBlock,
+                LegalBlock,
+              ],
             },
           ],
         },

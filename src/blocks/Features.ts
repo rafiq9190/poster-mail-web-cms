@@ -10,7 +10,10 @@ export const Features: Block = {
     {
       name: 'heading',
       type: 'text',
-      required: true,
+    },
+    {
+      name: 'subheading',
+      type: 'text',
     },
     {
       name: 'featuresList',
@@ -24,7 +27,6 @@ export const Features: Block = {
         {
           name: 'title',
           type: 'text',
-          required: true,
         },
         {
           name: 'description',
@@ -41,12 +43,10 @@ export const Features: Block = {
             {
               name: 'label',
               type: 'text',
-              required: true,
             },
             {
               name: 'url',
               type: 'text',
-              required: true,
             },
           ],
         },
@@ -65,7 +65,7 @@ export const Features: Block = {
         {
           name: 'seeMoreLink',
           type: 'text',
-          required: true,
+
           defaultValue: '/',
         },
       ],
