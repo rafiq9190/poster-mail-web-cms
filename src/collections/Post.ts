@@ -33,6 +33,22 @@ export const Posts: CollectionConfig = {
               type: 'text',
               required: true,
               unique: true,
+            
+
+              hooks: {
+                beforeValidate: [
+                  ({ value, data }) => {
+                    // Auto-generate slug from title if not set
+                    if (!value && data?.title) {
+                      return data.title
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-') // replace spaces/commas with dashes
+                        .replace(/(^-|-$)+/g, '') // trim dashes
+                    }
+                    return value
+                  },
+                ],
+              },
             },
             {
               name: 'excerpt',
