@@ -57,11 +57,11 @@ export default buildConfig({
           disableLocalStorage: true, // Ensure local storage is disabled
           prefix: 'images', // Store files in the 'images/' folder in S3
           generateFileURL: ({ filename }) => {
-            console.log('Generating URL for filename:', filename)
+           
             const bucket = process.env.S3_BUCKET || ''
-            const region = process.env.S3_REGION || 'auto' // Use 'auto' or fallback to your region
+            const region = process.env.S3_REGION || 'auto'
             const endpoint = process.env.S3_ENDPOINT
-            // Include the folder prefix in the URL
+          
             return `${endpoint}/${bucket}/images/${filename}`
           },
         },
