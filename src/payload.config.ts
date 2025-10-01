@@ -5,9 +5,8 @@ import path from 'path'
 import { buildConfig } from 'payload'
 
 import sharp from 'sharp'
+import { s3Storage } from '@payloadcms/storage-s3'
 
-import { payloadCloudPlugin } from '@payloadcms/payload-cloud'
-import { v2 as cloudinary, UploadApiResponse } from 'cloudinary'
 import { fileURLToPath } from 'url'
 
 import { Users } from './collections/Users'
@@ -17,7 +16,7 @@ import { Hero } from './blocks/Hero'
 import { Features } from './blocks/Features'
 import { HowHelpYou } from './blocks/HowHelpYou'
 import { Pricing } from './blocks/Pricing'
-import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
+
 import Header from './globals/Header'
 import Footer from './globals/Footer'
 import WhyUs from './blocks/WhyUs'
@@ -25,61 +24,12 @@ import Faqs from './blocks/Faqs'
 import Cta from './blocks/CTA'
 import CommonBlock from './blocks/CommonBlock'
 import LegalBlock from './blocks/LegalBlock'
-import { HandleDelete, HandleUpload } from '@payloadcms/plugin-cloud-storage/types'
+
+import Posts from './collections/Post'
 // import { cloudinaryAdapter } from './cloudinaryAdapter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-// creating cloudinary adapter
-const cloudinaryAdapter = () => ({
-  name: 'cloudinary-adapter',
-  async handleUpload({ file }: Parameters<HandleUpload>[0]) {
-    try {
-      const uploadResult = await new Promise<UploadApiResponse>((resolve, reject) => {
-        const uploadStream = cloudinary.uploader.upload_stream(
-          {
-            resource_type: 'auto',
-            public_id: `media/${file.filename.replace(/\.[^/.]+$/, '')}`,
-            overwrite: false,
-            use_filename: true,
-          },
-          (error, result) => {
-            if (error) return reject(error)
-            if (!result) return reject(new Error('No result returned from Cloudinary'))
-            resolve(result)
-          },
-        )
-        uploadStream.end(file.buffer)
-      })
-      console.log('UPLOAD results', uploadResult)
-      file.filename = uploadResult.public_id
-      file.mimeType = `${uploadResult.format}`
-      file.filesize = uploadResult.bytes
-    } catch (err) {
-      console.error('Upload Error', err)
-    }
-  },
-
-  async handleDelete({ collection, doc, filename, req }: Parameters<HandleDelete>[0]) {
-    console.log('handleDelete has been called')
-
-    try {
-      await cloudinary.uploader.destroy(`media/${filename.replace(/\.[^/.]+$/, '')}`)
-    } catch (error) {
-      console.error('Cloudinary Delete Error:', error)
-    }
-  },
-  staticHandler() {
-    return new Response('Not implemented', { status: 501 })
-  },
-})
 
 export default buildConfig({
   admin: {
@@ -88,7 +38,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Pages, Media],
+  collections: [Users, Pages, Media, Posts],
   globals: [Header, Footer],
   blocks: [Hero, Features, HowHelpYou, Pricing, WhyUs, Faqs, Cta, CommonBlock, LegalBlock],
   editor: lexicalEditor(),
@@ -101,16 +51,29 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    payloadCloudPlugin(),
-    cloudStoragePlugin({
+    s3Storage({
       collections: {
         media: {
-          adapter: cloudinaryAdapter,
-          disableLocalStorage: true,
+          disableLocalStorage: true, // Ensure local storage is disabled
+          prefix: 'images', // Store files in the 'images/' folder in S3
           generateFileURL: ({ filename }) => {
-            return cloudinary.url(`raw/${filename}`, { secure: true })
+            console.log('Generating URL for filename:', filename)
+            const bucket = process.env.S3_BUCKET || ''
+            const region = process.env.S3_REGION || 'auto' // Use 'auto' or fallback to your region
+            const endpoint = process.env.S3_ENDPOINT
+            // Include the folder prefix in the URL
+            return `${endpoint}/${bucket}/images/${filename}`
           },
         },
+      },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.S3_SECRET || '',
+        },
+        region: 'auto',
+        endpoint: process.env.S3_ENDPOINT || '',
       },
     }),
   ],
