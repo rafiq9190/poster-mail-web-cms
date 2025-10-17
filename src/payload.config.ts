@@ -26,6 +26,7 @@ import CommonBlock from './blocks/CommonBlock'
 import LegalBlock from './blocks/LegalBlock'
 
 import Posts from './collections/Post'
+import BookMeeting from './blocks/BookMeeting'
 // import { cloudinaryAdapter } from './cloudinaryAdapter'
 
 const filename = fileURLToPath(import.meta.url)
@@ -40,7 +41,7 @@ export default buildConfig({
   },
   collections: [Users, Pages, Media, Posts],
   globals: [Header, Footer],
-  blocks: [Hero, Features, HowHelpYou, Pricing, WhyUs, Faqs, Cta, CommonBlock, LegalBlock],
+  blocks: [Hero, Features, HowHelpYou, Pricing, WhyUs, Faqs, Cta, CommonBlock, LegalBlock,BookMeeting],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

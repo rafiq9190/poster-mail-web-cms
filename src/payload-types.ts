@@ -75,6 +75,7 @@ export interface Config {
     cta: Cta;
     contentBlock: ContentBlock;
     'legal-documents': LegalDocuments;
+    'book-meeting': BookMeeting;
   };
   collections: {
     users: User;
@@ -384,6 +385,18 @@ export interface LegalDocuments {
   id?: string | null;
   blockName?: string | null;
   blockType: 'legal-documents';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "book-meeting".
+ */
+export interface BookMeeting {
+  headline: string;
+  label?: string | null;
+  url?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'book-meeting';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
