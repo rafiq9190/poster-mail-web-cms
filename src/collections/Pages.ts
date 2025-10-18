@@ -9,6 +9,7 @@ import Faqs from '@/blocks/Faqs'
 import CTA from '@/blocks/CTA'
 import CommonBlock from '@/blocks/CommonBlock'
 import LegalBlock from '@/blocks/LegalBlock'
+import BookMeeting from '@/blocks/BookMeeting'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -81,6 +82,7 @@ export const Pages: CollectionConfig = {
                 CTA,
                 CommonBlock,
                 LegalBlock,
+                BookMeeting,
               ],
             },
           ],
